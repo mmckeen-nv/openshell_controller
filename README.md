@@ -1,7 +1,7 @@
 
 # OpenShell Control
 
-THIS IS TRACKING current NVIDIA NemoClaw `main` with the OpenShell version declared compatible by NemoClaw's blueprint.
+This dashboard tracks NVIDIA NemoClaw Classic (`v0`) and the OpenShell version required by its blueprint.
 
 OpenShell Control is a local, development-stage dashboard for operating OpenShell sandboxes and their OpenClaw gateway dashboards.
 
@@ -45,11 +45,11 @@ It is currently built for active development and lab use. It includes a simple p
 
 ## Compatibility Targets
 
-This dashboard is validated against the current NVIDIA NemoClaw repo and the OpenShell version range declared in NemoClaw's `nemoclaw-blueprint/blueprint.yaml`, not the older April 2026 point releases. Current NemoClaw `main` pins OpenShell exactly to `0.0.116`, so the bundled refresh helper defaults to:
+NemoClaw `main` now hosts standalone installers, not the Classic source tree. The default `v1` branch uses Agent Configs. If you previously set `NEMOCLAW_INSTALL_REF=main` or `NEMOCLAW_INSTALL_TAG=main`, remove that override. The Classic `nemoclaw-blueprint/blueprint.yaml` requires OpenShell exactly `0.0.116`; `Dockerfile.base` supplies the OpenClaw build target.
 
 - OpenShell installer release: `v0.0.116` (`OPENSHELL_VERSION=v0.0.116`)
-- NemoClaw source ref: `main` (`NEMOCLAW_INSTALL_REF=main`)
-- OpenClaw base-image build target: `2026.9.2` (`OPENCLAW_VERSION=2026.9.2`) unless overridden
+- NemoClaw Classic source ref: `v0` (`NEMOCLAW_INSTALL_REF=v0`)
+- OpenClaw base-image build target: `2026.10.5` (`OPENCLAW_VERSION=2026.10.5`) unless overridden
 
 Runtime/toolchain versions used during development:
 
@@ -58,7 +58,7 @@ Runtime/toolchain versions used during development:
 - npm `10+`
 - Docker `24+`
 - OpenShell CLI and gateway compatible with current `NVIDIA/NemoClaw` blueprint constraints
-- NemoClaw CLI compatible with the current `NVIDIA/NemoClaw` repo
+- NemoClaw Classic CLI from the `v0` branch
 
 Sandbox creation follows NemoClaw's OpenShell routed-name contract: names are 1-19 characters, start with a lowercase letter, contain only lowercase letters, numbers, and single internal hyphens, and end with a letter or number.
 
@@ -102,7 +102,7 @@ Install or refresh the locked OpenShell/NemoClaw pair first:
 ./install_versioned_nemoclaw_openshell.sh
 ```
 
-That helper defaults to `OPENSHELL_VERSION=v0.0.116`, `NEMOCLAW_INSTALL_REF=main`, and `OPENCLAW_VERSION=2026.9.2`.
+That helper defaults to `OPENSHELL_VERSION=v0.0.116`, `NEMOCLAW_INSTALL_REF=v0`, and `OPENCLAW_VERSION=2026.10.5`.
 
 Then install the dashboard from the repository root:
 
